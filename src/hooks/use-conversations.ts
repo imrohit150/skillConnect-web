@@ -26,3 +26,9 @@ export function useStartConversation() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: conversationsKey, refetchType: "all" }),
   });
 }
+
+export function useConversationIcebreakers(conversationId: string) {
+  return useMutation({
+    mutationFn: () => conversationsService.getIcebreakers(conversationId),
+  });
+}

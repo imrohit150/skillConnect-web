@@ -40,5 +40,6 @@ export const API_ROUTES = {
     list: "/conversations",
     create: (userId: string) => `/conversations/${userId}`,
     messages: (conversationId: string) => `/conversations/${conversationId}/messages`,
+    icebreakers: (conversationId: string) => `/conversations/${conversationId}/icebreakers`,
   },
 } as const;

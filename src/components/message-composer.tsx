@@ -10,9 +10,10 @@ type MessageComposerProps = {
   canSend: boolean;
   otherUserName: string;
   onSend: (content: string) => Promise<Message>;
+  suggestions?: string[];
 };
 
-export function MessageComposer({ canSend, otherUserName, onSend }: MessageComposerProps) {
+export function MessageComposer({ canSend, otherUserName, onSend, suggestions = [] }: MessageComposerProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const sendingRef = useRef(false);
@@ -52,6 +53,23 @@ export function MessageComposer({ canSend, otherUserName, onSend }: MessageCompo
   return (
     <form onSubmit={onSubmit} aria-label="Send a message" className="shrink-0 space-y-2 border-t bg-white/65 p-3 sm:p-4">
       {error && <p id={`${inputId}-error`} role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-xs leading-relaxed text-destructive">{error}</p>}
+      {suggestions.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="px-1 text-xs font-medium text-muted-foreground">Choose a suggestion to add it to your draft:</p>
+          <div className="flex flex-wrap gap-2">
+            {suggestions.map((suggestion, index) => (
+              <button
+                key={`${index}-${suggestion}`}
+                type="button"
+                onClick={() => { setDraft(suggestion); setError(null); inputRef.current?.focus(); }}
+                className="max-w-full cursor-pointer rounded-xl border bg-white px-3 py-2 text-left text-xs leading-relaxed transition hover:border-primary/40 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex items-end gap-2 rounded-2xl border bg-white p-2 shadow-sm focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
         <label htmlFor={inputId} className="sr-only">Message to {otherUserName}</label>
         <textarea

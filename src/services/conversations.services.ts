@@ -12,6 +12,12 @@ export async function getOrCreateConversation(userId: string) {
   })).conversation;
 }
 
+export async function getIcebreakers(conversationId: string) {
+  return (await api<{ suggestions: string[] }>(API_ROUTES.conversations.icebreakers(conversationId), {
+    method: "POST",
+  })).suggestions;
+}
+
 export function getMessages(conversationId: string, { before, beforeId, limit }: MessageHistoryQuery = {}, signal?: AbortSignal) {
   const params = new URLSearchParams();
   if (before) params.set("before", before);
